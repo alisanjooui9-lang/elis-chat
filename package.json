@@ -1,0 +1,12 @@
+{
+  "name": "elis-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Persian PWA chatbot backed by Groq, hosted on Vercel",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}

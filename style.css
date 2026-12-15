@@ -1,0 +1,41 @@
+:root {
+  --bg: #0f1220; --panel: #181c30; --me: #3b5bdb; --bot: #222741;
+  --text: #eef0fa; --muted: #9aa0bd; --err: #ff8787; --line: #2b3050;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column;
+  height: 100dvh; background: var(--bg); color: var(--text);
+  font-family: Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel);
+}
+.top h1 { font-size: 1.1rem; margin: 0; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 12px; }
+.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 6px 12px; }
+.messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.empty { margin: auto; color: var(--muted); text-align: center; line-height: 1.9; }
+.msg {
+  max-width: 88%; padding: 10px 14px; border-radius: 16px;
+  white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8;
+}
+.msg.user { align-self: flex-start; background: var(--me); border-bottom-right-radius: 4px; }
+.msg.assistant { align-self: flex-end; background: var(--bot); border-bottom-left-radius: 4px; }
+.msg.pending { color: var(--muted); }
+.msg.error { background: transparent; border: 1px solid var(--err); color: var(--err); }
+.composer {
+  display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--panel);
+}
+textarea {
+  flex: 1; resize: none; max-height: 140px; padding: 10px 12px; font: inherit;
+  color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+}
+textarea:focus-visible, button:focus-visible { outline: 2px solid #748ffc; outline-offset: 2px; }
+#send { background: var(--me); color: #fff; padding: 0 18px; }
+#send:disabled { opacity: .5; cursor: not-allowed; }
